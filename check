@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+python3 -B -m cctp_message_check --domains samples/domains.json samples/clean.jsonl
+status=0
+python3 -B -m cctp_message_check --domains samples/domains.json samples/bad.jsonl || status=$?
+[[ $status -eq 1 ]]
+status=0
+python3 -B -m cctp_message_check --domains samples/domains.json samples/invalid.jsonl || status=$?
+[[ $status -eq 2 ]]
+if find . -type d -name __pycache__ -print -quit | grep -q .; then
+  exit 1
+fi
