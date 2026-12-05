@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cctp-message-check"
+version = "0.1.0"
+description = "Offline checker for synthetic CCTP V2 emitted and attested message pairs and receive contexts."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["cctp", "cross-chain", "message-validation", "jsonl", "lint", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+cctp-message-check = "cctp_message_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/cctp-message-check"
+Repository = "https://github.com/bde-labs/cctp-message-check"
+Issues = "https://github.com/bde-labs/cctp-message-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["cctp_message_check*"]
